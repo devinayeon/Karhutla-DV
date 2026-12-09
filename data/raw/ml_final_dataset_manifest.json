@@ -1,0 +1,58 @@
+{
+  "project": "Forest Fire Analytics Indonesia",
+  "unit_of_analysis": "POWER grid x weekly period",
+  "forecast_horizon": "next 7-day ISO week",
+  "feature_week_definition": "Monday-Sunday completed week",
+  "target_definition": "count of SiPongi hotspot detections in the immediately following week",
+  "target_column": "target_hotspot_next_week",
+  "feature_columns": [
+    "temperature_mean_week",
+    "temperature_max_week",
+    "temperature_min_week",
+    "humidity_mean_week",
+    "rainfall_sum_week",
+    "wind_speed_mean_week",
+    "solar_radiation_mean_week",
+    "hotspot_count_week",
+    "hotspot_lag_1w",
+    "hotspot_lag_2w",
+    "hotspot_lag_4w",
+    "rainfall_sum_4w_including_current",
+    "temperature_mean_4w_including_current",
+    "humidity_mean_4w_including_current",
+    "target_week_sin",
+    "target_week_cos",
+    "grid_latitude",
+    "grid_longitude"
+  ],
+  "metadata_columns": [
+    "POWER_Grid_ID",
+    "week_start",
+    "target_week_start",
+    "target_year",
+    "target_month",
+    "target_week_of_year",
+    "temporal_split"
+  ],
+  "x_file_contains": "feature columns only, ready for scikit-learn",
+  "y_file_contains": "target column only, row-aligned with X",
+  "metadata_file": "ml_final_dataset_metadata.csv",
+  "excluded_input_rows": 4355,
+  "final_rows": 312689,
+  "unique_grids": 871,
+  "temporal_split": {
+    "train_target_week_through": "2023-12-31",
+    "validation_target_week_through": "2024-12-31",
+    "test_target_week_through": "2025-12-31",
+    "basis": "target_week_start"
+  },
+  "notes": [
+    "POWER_Grid_ID and date fields are metadata, not numeric model features.",
+    "Grid latitude/longitude are included as numeric spatial features.",
+    "Current-week weather and hotspot count are used to predict the immediately following week.",
+    "The four-week rolling features include the current feature week plus the preceding three weeks; names were adjusted accordingly.",
+    "No missing-value imputation was performed. Rows with incomplete features/target were excluded and logged.",
+    "A zero target means no SiPongi hotspot detections recorded in the covered grid-week; it does not prove no fire occurred.",
+    "Chronological split labels are assigned by target_week_start, avoiding split by the feature week's year alone."
+  ]
+}

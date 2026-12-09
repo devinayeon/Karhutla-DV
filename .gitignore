@@ -1,0 +1,19 @@
+# Large datasets exceeding GitHub size thresholds (>50 MB)
+data/raw/sipongi_hotspots_with_nasa_power_clean.csv
+data/raw/ml_dataset_grid_weekly_final.csv
+data/processed/titik_panas_ringkas.csv
+
+# Python, Jupyter, and tooling caches
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.ruff_cache/
+.pytest_cache/
+.venv/
+venv/
+
+# Environment and OS files
+.env
+.env.*
+.DS_Store
+Thumbs.db
