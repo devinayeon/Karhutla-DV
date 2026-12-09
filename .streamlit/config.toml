@@ -1,0 +1,9 @@
+# Tema dikunci terang dengan warna dasbor tim (style-works/visualization.py).
+# Tanpa ini, browser/OS dalam mode gelap membuat Streamlit memakai teks terang
+# di atas kartu krem, sehingga label dan pilihan tidak terbaca.
+[theme]
+base = "light"
+primaryColor = "#B5171E"
+backgroundColor = "#FAF3EB"
+secondaryBackgroundColor = "#FFFDF9"
+textColor = "#1E1E1E"

@@ -1,0 +1,10 @@
+# Dependensi aplikasi Streamlit (app_streamlit.py). Streamlit Community Cloud membaca berkas ini.
+# Versi pustaka model sama dengan requirements-inferensi.txt agar hasil sama dengan artefak di models/.
+# Di Linux (Streamlit Cloud) dipakai xgboost-cpu: modul `xgboost` yang sama, tanpa pustaka GPU NCCL
+# berukuran ratusan MB yang ikut terpasang bersama paket xgboost biasa.
+xgboost==3.4.1; platform_system != "Linux"
+xgboost-cpu==3.4.1; platform_system == "Linux"
+pandas==3.1.1
+numpy==2.5.4
+scikit-learn==1.9.1
+streamlit==1.68.0
