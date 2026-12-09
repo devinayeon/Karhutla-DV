@@ -1,0 +1,6 @@
+# Versi yang dipakai saat melatih artefak models/xgb_titik_panas.json (lihat models/model_card.json).
+# Format JSON XGBoost dapat dibaca versi XGBoost lain, tetapi uji paritas hanya dijamin pada versi ini.
+xgboost==3.4.1
+pandas==3.1.1
+numpy==2.5.4
+scikit-learn==1.9.1

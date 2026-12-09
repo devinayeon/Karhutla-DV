@@ -1,0 +1,2 @@
+# Artefak model diverifikasi dengan sha256; jangan ubah akhir baris saat checkout.
+models/*.json -text
