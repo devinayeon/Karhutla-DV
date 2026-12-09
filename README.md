@@ -53,6 +53,47 @@ fitur = bangun_fitur_mingguan(cuaca_harian_df, deteksi_df)
 hasil = model.prediksi_tabel(fitur[fitur["week_start"] == fitur["week_start"].max()])
 ```
 
+### 4. Dari Streamlit
+
+`app_streamlit.py` adalah contoh aplikasi Streamlit yang memakai model ini. Jalankan dari folder root proyek:
+
+```
+pip install -r requirements.txt
+streamlit run app_streamlit.py
+```
+
+Pilih sumber data di kartu **Data Masukan**:
+- **Contoh**: minggu fitur 15 September 2025 (`data/sample/fitur_contoh_2025-09-15.csv`). Berkas ini juga memuat nilai aktual sebagai pembanding.
+- **CSV fitur mingguan**: tabel dengan 18 kolom fitur, sama seperti mode 2.
+- **Data harian NASA POWER + SiPongi**: dua CSV, sama seperti mode 1. Batas unggah bawaan Streamlit 200 MB per berkas, jadi potong data harian ke beberapa minggu terakhir.
+
+Halaman menampilkan:
+- total prakiraan, total aktual (bila ada), jumlah grid kering, dan jumlah grid dengan data tidak lengkap
+- tabel grid prioritas
+- peta D3 lokasi grid prioritas; ukuran dan warna lingkaran mengikuti prakiraan
+- tombol unduh CSV
+
+Gaya tampilan (latar krem, kartu ber-border gelap, pil KPI, grafik D3) mengikuti dasbor tim di `style-works/visualization.py`, jadi kedua halaman terlihat satu keluarga.
+`.streamlit/config.toml` mengunci tema terang dengan warna yang sama. Tanpa berkas ini, browser atau OS dalam mode gelap membuat teks widget berwarna terang di atas kartu krem sehingga tidak terbaca. Berkas ini dibaca saat `streamlit run` dijalankan dari folder root proyek.
+
+Input yang ditolak model muncul sebagai pesan galat, bukan traceback. Peringatan `PeringatanInput` muncul di halaman.
+
+Untuk memasang model di aplikasi Streamlit lain, salin folder `src/karhutla_model/` dan `models/`, lalu:
+
+```python
+import streamlit as st
+from src.karhutla_model import ModelTitikPanas
+
+@st.cache_resource          # model dimuat sekali per proses, bukan setiap interaksi
+def muat_model():
+    return ModelTitikPanas.muat()
+
+hasil = muat_model().prediksi_tabel(fitur_df)
+st.dataframe(hasil.sort_values("peringkat_prioritas"))
+```
+
+Streamlit Community Cloud membaca `requirements.txt` di root repo. Artefak `models/` sudah ada di repo, jadi aplikasi tidak perlu melatih ulang saat deploy.
+
 ### Kolom keluaran
 
 | Kolom | Arti |
